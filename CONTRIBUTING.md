@@ -4,7 +4,7 @@ Contributions of code, translations, trade-specific lessons, accessibility audit
 
 ## Development Setup
 ```bash
-git clone https://github.com/<USERNAME>/skillbridge-ai.git
+git clone https://github.com/student-SouravPatra/skillbridge-ai-pwa.git
 cd skillbridge-ai
 cp .env.example .env
 make setup   # or run backend/frontend commands below manually

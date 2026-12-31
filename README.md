@@ -279,7 +279,7 @@ Full documentation, failure modes, and synthetic-data disclosures live in **[MOD
 
 ### Option A: Docker Compose (Full Stack)
 ```bash
-git clone https://github.com/<USERNAME>/skillbridge-ai.git
+git clone https://github.com/student-SouravPatra/skillbridge-ai-pwa.git
 cd skillbridge-ai
 cp .env.example .env
 make dev   # or: docker compose up -d --build
