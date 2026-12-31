@@ -1,24 +1,30 @@
-# SkillBridge AI — Security Architecture & OWASP Top 10 Review
+# Security Policy & OWASP Top 10 Review
 
-## Threat Controls Summary (OWASP Top 10)
+## Threat Model Summary
 
-| Risk | Mitigation Implemented |
-|---|---|
-| **A01 Broken Access Control** | Explicit RBAC dependencies (`require_roles(...)`) on every employer, NGO, and admin route; object-level ownership checks on credentials, applications, profile updates, and messages. |
-| **A02 Cryptographic Failures** | Passwords hashed with **Argon2id**; short-lived JWT access tokens (15m) + rotating refresh tokens (14d, single-use `jti` revoked on refresh/logout); tamper-evident credential signatures via **HMAC-SHA256** with constant-time compare (`hmac.compare_digest`). |
-| **A03 Injection** | Parameterized SQLAlchemy 2.0 ORM queries everywhere; strict Pydantic V2 input validation; prompt-injection regex/policy guard on `/tutor/chat`; zero `eval`/`dangerouslySetInnerHTML`. |
-| **A04 Insecure Design** | Free-core, ephemeral voice default, AI-drafted CMS lessons forced into `in_review` requiring human approval, production startup validator rejects weak/dev secrets or mock OTP. |
-| **A05 Security Misconfiguration** | Secure response headers on both API and Next.js (`CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`), non-root Docker users, `poweredByHeader: false`. |
-| **A06 Vulnerable Components** | Version-pinned dependencies, GitHub Actions CI runs `pip-audit` for Python dependencies (and `npm audit` recommended before releases). |
-| **A07 Identification & Auth Failures** | Sliding-window rate limiting on `/auth`, `/tutor`, `/tutor/stt`, `/tutor/scam-check` via Redis (memory fallback in single-process dev); HttpOnly + SameSite=Lax cookies; rotating refresh `jti`. |
-| **A08 Software & Data Integrity** | SHA-256 canonical payload digest + HMAC signature on every Skill Passport credential; idempotent `client_id` deduplication for offline sync replay. |
-| **A09 Logging & Monitoring Failures** | Structured JSON logs with `request_id` (OTel-ready fields) and automatic **PII redaction** (Indian mobile numbers, emails, Aadhaar-like numbers, PAN, UPI IDs, OTPs/tokens/passwords); immutable `audit_logs` table recording `model_version`. |
-| **A10 SSRF** | Optional Ollama/hosted LLM URLs come strictly from server `.env` configuration — never user-supplied URLs. |
+| Asset | Primary Threats | Mitigations |
+|---|---|---|
+| Learner accounts & phones | Credential stuffing, OTP brute force, token theft | Argon2id hashing, 15-min JWT + rotating single-use refresh `jti`, HttpOnly + SameSite=Lax cookies, Redis sliding-window rate limits (`/auth`: 20/min) |
+| AI tutor & community | Prompt injection, jailbreaks, toxicity, XSS, hallucinations | `inspect_user_input()` regex/policy guard, toxicity block/hold, strict React escaping, citation-gated `"I don't know"` fallback |
+| Skill Passport credentials | Forgery, tampering, revoked credential reuse | Canonical SHA-256 payload digest + HMAC-SHA256 signature (`hmac.compare_digest`), public `/verify/[code]` tamper check, `key_id` rotation ready for Ed25519 |
+| Multi-role APIs | Privilege escalation (IDOR / BOLA) | `require_roles(...)` RBAC on employer/NGO/admin routes + object-level ownership checks |
+| Logs & analytics | PII leakage (phone, OTP, Aadhaar, PAN, UPI) | Automatic regex PII redactor in JSON structured logs (`apps/api/app/core/logging.py`), anonymized aggregate NGO cohort analytics |
+| Supply chain & secrets | Leaked `.env`/keys, vulnerable dependencies | Gitleaks CI job, Dependabot (pip/npm/Actions/Docker), `pip-audit` step, strict `.gitignore`, production startup validator rejects weak/dev secrets |
 
-## Secrets Policy
-- Never commit `.env`, API keys, or signing secrets.
-- Copy `.env.example` to `.env` and generate production keys with `openssl rand -hex 32`.
-- Demo passwords exist solely when `SEED_DEMO_DATA=true` in development.
+## OWASP Top 10 Status
+- **A01 Broken Access Control**: RBAC + ownership checks tested (`403` verified).
+- **A02 Cryptographic Failures**: Argon2id, JWT, HMAC-SHA256; HTTPS required in production.
+- **A03 Injection**: Parameterized SQLAlchemy 2.0 ORM, Pydantic V2 validation, prompt-injection guard.
+- **A04 Insecure Design**: Ephemeral voice default; AI-drafted CMS lessons forced into `in_review`.
+- **A05 Misconfiguration**: `CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, non-root Docker containers, `poweredByHeader: false`.
+- **A06 Vulnerable Components**: Weekly Dependabot + CI `pip-audit`.
+- **A07 Auth Failures**: Rate limiting verified under Locust load (30× `200`, then 22× `429` on `/tutor/scam-check`).
+- **A08 Integrity Failures**: Signed Skill Passport digests + idempotent `client_id` sync.
+- **A09 Logging Failures**: Redacted JSON logs with `request_id` (OTel-ready) + `audit_logs` storing `model_version`.
+- **A10 SSRF**: Optional LLM base URLs come strictly from server `.env`, never client input.
 
-## Reporting Vulnerabilities
-Please report security findings responsibly to your deployment maintainer before public disclosure.
+## Known Dev-Only Defaults
+`apps/api/app/core/config.py` and `docker-compose.yml` contain clearly labeled development fallback strings (`dev-only-...`) so local testing works out of the box. Setting `APP_ENV=production` **rejects** weak defaults, `CHANGE_ME` placeholders, and `OTP_PROVIDER=mock` at startup.
+
+## Coordinated Vulnerability Disclosure
+Please **do not** open public GitHub issues for security vulnerabilities. Use **GitHub Private Security Advisories** on the repository or contact the maintainer privately. Include reproduction steps without real user PII or credentials.

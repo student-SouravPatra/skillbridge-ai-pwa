@@ -1,25 +1,32 @@
 # SkillBridge AI — Architecture
 
-## High-Level System Diagram
+> See also the 5 Architecture Decision Records in [`docs/adr/`](docs/adr/):
+> [ADR-001 LLM Gateway](docs/adr/001-llm-gateway-on-device-vs-server.md) ·
+> [ADR-002 Multilingual RAG](docs/adr/002-multilingual-rag-and-hallucination-guard.md) ·
+> [ADR-003 Offline Sync](docs/adr/003-offline-first-sync-and-conflict-resolution.md) ·
+> [ADR-004 Knowledge Tracing](docs/adr/004-knowledge-tracing-bkt-to-dkt.md) ·
+> [ADR-005 Language Strategy](docs/adr/005-config-driven-language-strategy.md)
+
+## System Context Diagram
 
 ```mermaid
 flowchart TB
-  subgraph Client["Low-End Android / Browser PWA"]
-    UI["Next.js 15 App Router (RSC)\nTailwind v4 • 6 Languages (next-intl)"]
+  subgraph Client["Low-End Android / Browser PWA (/apps/web)"]
+    UI["Next.js 15 App Router (RSC)\nTailwind CSS v4 • 6 Languages (next-intl)"]
     SW["Service Worker (public/sw.js)\nCache-First Static • SWR Lessons\nDedicated Pack Cache • Offline Fallback"]
     IDB["Dexie IndexedDB\nlessonPacks • lessons • quizzes\nattemptsOutbox • completedLessonsOutbox"]
     VOICE["Voice Layer\nWeb Speech API (zero download)\nOptional Ephemeral Whisper/Piper"]
     LOCALLLM["Optional On-Device LLM\nWebLLM / Transformers.js (opt-in)"]
   end
 
-  subgraph Server["Docker Compose Services"]
-    API["FastAPI Backend\nJWT + Refresh Rotation • RBAC\nRate Limiter • Security Headers"]
+  subgraph Edge["Docker Compose Runtime (/infra)"]
+    API["FastAPI Backend (/apps/api)\nJWT + Refresh Rotation • RBAC\nRate Limiter • DPDP Endpoints"]
     PG[("PostgreSQL 16 + pgvector\n24 Tables + 384-d Embeddings")]
-    RD[("Redis 7\nRate Limit • Broker • Cache")]
+    RD[("Redis 7\nRate Limits • Broker • Cache")]
     WK["Celery Worker\nRAG Re-index • Quiet-Hours Dispatch"]
   end
 
-  subgraph AI["Pluggable AI/ML Modules"]
+  subgraph AI["Pluggable AI/ML Layer (/ml & /apps/api/app/ai)"]
     SAFE["Safety Pipeline\nPrompt Injection • Toxicity\nHallucination Guard • PII Redactor"]
     RAG["Multilingual RAG\n384-d Hash/Concept Bridge (default)\nSwap: multilingual-e5-small"]
     LLM["LLM Gateway\n1. GroundedLocalProvider (default)\n2. Ollama (self-hosted)\n3. Hosted API (feature flag)"]
@@ -43,7 +50,41 @@ flowchart TB
   API --> MATCH --> PG
 ```
 
-## Offline-First Sync & Conflict Resolution
+## Voice Question → Retrieved Answer → Spoken Reply
+
+```mermaid
+sequenceDiagram
+  actor Learner
+  participant Web as PWA (/apps/web)
+  participant Speech as Web Speech API / Whisper
+  participant API as FastAPI (/tutor/chat)
+  participant Safe as Safety Guards
+  participant RAG as RAG (pgvector / cosine)
+  participant LLM as LLM Gateway
+
+  Learner->>Web: Tap mic & speak in local language
+  Web->>Speech: Transcribe speech (ephemeral, discarded immediately)
+  Speech-->>Web: Transcript text
+  Web->>API: POST /api/v1/tutor/chat (SSE stream)
+  API->>Safe: Inspect prompt-injection & toxicity
+  alt Unsafe input
+    Safe-->>Web: Safe refusal SSE event (logged w/ redacted metadata)
+  else Safe input
+    API->>RAG: Embed query (384-d) & retrieve top-K lesson chunks
+    RAG-->>API: Chunks + cosine scores
+    alt Below RAG_MIN_SIMILARITY (0.14)
+      API-->>Web: Localized "I don't know based on available lessons"
+    else Grounded match
+      API->>LLM: Stream step-by-step response using ONLY retrieved chunks
+      LLM-->>Web: SSE tokens + source lesson citations + model_version
+      API->>API: Write redacted AuditLog entry
+    end
+  end
+  Web->>Speech: Read reply aloud (opt-in Speak button, local voice)
+  Speech-->>Learner: Spoken reply in learner's language
+```
+
+## Offline Pack Sync & Conflict Resolution
 
 ```mermaid
 sequenceDiagram
@@ -53,14 +94,14 @@ sequenceDiagram
   participant DB as PostgreSQL
 
   User->>PWA: Download pack (size shown upfront)
-  PWA->>API: GET /lessons/packs/{slug}/download
-  API-->>PWA: JSON bundle (lessons + quizzes + Opus audio refs)
+  PWA->>API: GET /api/v1/lessons/packs/{slug}/download
+  API-->>PWA: Bundle (lessons + quizzes + Opus audio refs)
   PWA->>PWA: Save in Dexie + Service Worker PACK_CACHE
   Note over User,PWA: Network drops (Offline Mode)
-  User->>PWA: Answer quiz & complete lesson
+  User->>PWA: Take quiz & mark lesson complete
   PWA->>PWA: Queue in attemptsOutbox (unique client_id) & completedLessonsOutbox
   Note over PWA,API: Signal returns (Online)
-  PWA->>API: POST /sync/push (attempts, completed_lesson_ids, profile_fields)
+  PWA->>API: POST /api/v1/sync/push
   API->>DB: Deduplicate attempts by client_id (idempotent)
   API->>DB: Union-merge completed lesson IDs + recompute BKT mastery
   API->>DB: Per-field LWW merge on profile using version_map timestamps
@@ -68,10 +109,7 @@ sequenceDiagram
   PWA->>PWA: Clear synced outbox entries
 ```
 
-## Upgrade Paths
-
-1. **Knowledge Tracing (BKT → DKT)**: Currently uses standard 4-parameter Bayesian Knowledge Tracing (`p_init`, `p_learn`, `p_guess`, `p_slip`) for interpretability and zero GPU cost. Once anonymized learner sequences exceed ~50,000 interaction steps, swap `app/ai/bkt.py` behind the same `(p_known, skill_id, is_correct)` interface for a lightweight PyTorch GRU/Transformer Deep Knowledge Tracing (DKT) model.
-2. **Credential Signatures (HMAC-SHA256 → Ed25519)**: `app/services/passport.py` stores `key_id` on every credential so HMAC-SHA256 can rotate seamlessly to asymmetric Ed25519 / W3C Verifiable Credentials with a public `/.well-known/jwks.json` endpoint.
-3. **Embeddings (Zero-Weight Concept Bridge → `multilingual-e5-small`)**: Flip `EMBEDDING_PROVIDER=sentence_transformers` to upgrade from deterministic 384-d Unicode + concept-bridge vectors to dense multilingual transformer embeddings stored in the same `vector(384)` `pgvector` column.
-4. **LLM Gateway**: Flip `LLM_PROVIDER=ollama` (`qwen2.5:3b` / `gemma2:2b`) for self-hosted open-source tutoring, or `ENABLE_HOSTED_LLM=true` behind explicit flag for optional hosted endpoints.
-5. **Federated / On-Device Personalization (P2 Design)**: Learner interaction preferences (pace, preferred example trade, audio speed) remain inside client Dexie storage; future federated averaging updates only differentially-private gradient deltas (never raw transcripts or demographics) over Wi-Fi opt-in.
+## Component Notes
+- **Monorepo**: `/apps/web` (Next.js 15 PWA), `/apps/api` (FastAPI), `/ml` (training/evaluation scripts & downloaders), `/content` (lesson metadata & licenses), `/packages/language-config` (shared locale registry), `/infra` (load tests & helper scripts), `/docs` (ADRs & brand assets), `/tests` (suite index).
+- **Dual-Dialect Vector Type**: `apps/api/app/models/types.py` defines `EmbeddingVector(384)` — native `pgvector` `vector(384)` on PostgreSQL and JSON float arrays on SQLite so unit tests and CI require zero external services.
+- **Credential Signing**: SHA-256 canonical JSON payload digest + HMAC-SHA256 signature with `key_id` rotation metadata; interface supports asymmetric Ed25519 / W3C VC upgrade.
