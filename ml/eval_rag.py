@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT / "apps" / "api"))
 
 GOLD_QUERIES = [
     {"lang": "en", "query": "Do I enter UPI PIN to receive cashback refund?", "expected_slug": "safe-upi-scams-upi-pin-golden-rule"},
