@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a bug, offline sync issue, accessibility barrier, or safety defect
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Please describe clearly. Never include phone numbers, OTPs, API keys, or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Toggle offline / select language ...
+        3. See error ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Web PWA (/apps/web)
+        - API (/apps/api)
+        - AI Tutor / RAG / Safety (/ml)
+        - Lesson content / Translation (/content)
+        - Docker / CI (/infra)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Device / Browser / Network
+      placeholder: "e.g. Android Chrome, 3G, Hindi, Low-data mode ON"

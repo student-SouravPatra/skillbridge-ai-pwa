@@ -1,0 +1,23 @@
+name: Feature or Language Request
+description: Propose a new feature, Indian language pack, or trade lesson
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who does this help and what problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution (or language/trade details)
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: SkillBridge AI Principles Check
+      options:
+        - label: Works free-core without requiring a paid API key
+        - label: Respects low-bandwidth / offline-first / accessibility constraints
