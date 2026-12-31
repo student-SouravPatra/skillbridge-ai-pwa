@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "embedding_provider": "local_multilingual_hash",
+  "gold_queries": 12,
+  "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "avg_latency_ms": 53.69,
+  "details": [
+    {
+      "lang": "en",
+      "query": "Do I enter UPI PIN to receive cashback refund?",
+      "expected": "safe-upi-scams-upi-pin-golden-rule",
+      "rank": 1,
+      "top_hit": "safe-upi-scams-upi-pin-golden-rule",
+      "top_score": 0.6139
+    },
+    {
+      "lang": "hi",
+      "query": "पैसे लेने के लिए यूपीआई पिन डालना चाहिए क्या?",
+      "expected": "safe-upi-scams-upi-pin-golden-rule",
+      "rank": 1,
+      "top_hit": "safe-upi-scams-upi-pin-golden-rule",
+      "top_score": 0.5654
+    },
+    {
+      "lang": "en",
+      "query": "How do I spot fake KYC or electricity bill scam calls?",
+      "expected": "safe-upi-scams-spot-kyc-otp-scams",
+      "rank": 1,
+      "top_hit": "safe-upi-scams-spot-kyc-otp-scams",
+      "top_score": 0.5728
+    },
+    {
+      "lang": "ta",
+      "query": "போலி UPI மோசடி பணம்",
+      "expected": "safe-upi-scams-upi-pin-golden-rule",
+      "rank": 1,
+      "top_hit": "safe-upi-scams-upi-pin-golden-rule",
+      "top_score": 0.635
+    },
+    {
+      "lang": "en",
+      "query": "Save prepaid mobile data pack settings wifi",
+      "expected": "smartphone-basics-wifi-and-data-saver",
+      "rank": 1,
+      "top_hit": "smartphone-basics-wifi-and-data-saver",
+      "top_score": 0.5639
+    },
+    {
+      "lang": "en",
+      "query": "Never install unknown APK files from WhatsApp",
+      "expected": "smartphone-basics-safe-app-installs",
+      "rank": 1,
+      "top_hit": "smartphone-basics-safe-app-installs",
+      "top_score": 0.5778
+    },
+    {
+      "lang": "en",
+      "query": "Write a polite WhatsApp payment reminder for customer",
+      "expected": "ai-customer-replies-polite-payment-reminder",
+      "rank": 1,
+      "top_hit": "ai-customer-replies-polite-payment-reminder",
+      "top_score": 0.7769
+    },
+    {
+      "lang": "hi",
+      "query": "दुकान का रोज़ का नकद और UPI हिसाब कैसे रखें",
+      "expected": "smart-bookkeeping-daily-cash-upi-log",
+      "rank": 1,
+      "top_hit": "smart-bookkeeping-daily-cash-upi-log",
+      "top_score": 0.6671
+    },
+    {
+      "lang": "en",
+      "query": "Take clear product photos with cheap phone window daylight",
+      "expected": "trade-content-marketing-clean-product-photos",
+      "rank": 1,
+      "top_hit": "trade-content-marketing-clean-product-photos",
+      "top_score": 0.7588
+    },
+    {
+      "lang": "en",
+      "query": "RTCF framework role task context format prompt",
+      "expected": "prompt-engineering-rtcf-prompt-framework",
+      "rank": 1,
+      "top_hit": "prompt-engineering-rtcf-prompt-framework",
+      "top_score": 0.7417
+    },
+    {
+      "lang": "en",
+      "query": "Use SUMIFS formula spreadsheet sales condition",
+      "expected": "data-spreadsheets-core-formulas",
+      "rank": 1,
+      "top_hit": "data-spreadsheets-core-formulas",
+      "top_score": 0.6372
+    },
+    {
+      "lang": "en",
+      "query": "Prepare interview answers using STAR method",
+      "expected": "web-coding-freelance-mock-interview-star",
+      "rank": 1,
+      "top_hit": "web-coding-freelance-mock-interview-star",
+      "top_score": 0.7021
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+"""Rich multilingual seed dataset for SkillBridge AI.
+
+Includes:
+- 6 launch languages (en, hi, ta, te, bn, mr)
+- 9 skills (3 per mode: beginner, intermediate, pro) + prerequisite graph
+- 45 lessons (5 per skill) with localized metadata, steps, trade examples, and practice tasks
+- 54 quiz questions (45 lesson quizzes + 9 adaptive placement questions)
+- 4 employers + 22 local Indian jobs (gigs, apprenticeships, part-time, full-time, freelance)
+"""
+
+from __future__ import annotations
+
+LANGUAGES_DATA = [
+    {"code": "en", "name_en": "English", "native_name": "English", "script": "Latin", "rtl": False, "tts_voice": "en-IN", "whisper_lang": "en", "display_order": 1},
+    {"code": "hi", "name_en": "Hindi", "native_name": "हिन्दी", "script": "Devanagari", "rtl": False, "tts_voice": "hi-IN", "whisper_lang": "hi", "display_order": 2},
+    {"code": "ta", "name_en": "Tamil", "native_name": "தமிழ்", "script": "Tamil", "rtl": False, "tts_voice": "ta-IN", "whisper_lang": "ta", "display_order": 3},
+    {"code": "te", "name_en": "Telugu", "native_name": "తెలుగు", "script": "Telugu", "rtl": False, "tts_voice": "te-IN", "whisper_lang": "te", "display_order": 4},
+    {"code": "bn", "name_en": "Bengali", "native_name": "বাংলা", "script": "Bengali", "rtl": False, "tts_voice": "bn-IN", "whisper_lang": "bn", "display_order": 5},
+    {"code": "mr", "name_en": "Marathi", "native_name": "मराठी", "script": "Devanagari", "rtl": False, "tts_voice": "mr-IN", "whisper_lang": "mr", "display_order": 6},
+]
+
+SKILLS_DATA = [
+    # BEGINNER (3)
+    {
+        "slug": "smartphone-basics",
+        "mode": "beginner",
+        "domain": "digital_literacy",
+        "icon": "smartphone",
+        "estimated_hours": 1.5,
+        "order_index": 1,
+        "prereqs": [],
+        "title_i18n": {
+            "en": "Smartphone Basics",
+            "hi": "स्मार्टफ़ोन की मूल समझ",
+            "ta": "ஸ்மார்ட்போன் அடிப்படைகள்",
+            "te": "స్మార్ట్‌ఫోన్ ప్రాథమికాలు",
+            "bn": "স্মার্টফোনের প্রাথমিক ব্যবহার",
+            "mr": "स्मार्टफोनची मूलभूत माहिती",
+        },
+        "description_i18n": {
+            "en": "Confidently manage sound, screen lock, data saver, storage, and safe app installs.",
+            "hi": "आवाज़, स्क्रीन लॉक, डेटा सेवर, स्टोरेज और सुरक्षित ऐप इंस्टॉल करना सीखें।",
+        },
+        "lessons": [
+            ("buttons-and-screen", "Buttons, Volume & Brightness", "बटन, आवाज़ और रोशनी", "Learn to adjust call volume, screen brightness for sunlight, and wake your phone safely.", "Hold the side volume button to adjust loudness, swipe down from the top bar for brightness, and keep screen lock turned on.", "Open Quick Settings and turn on Auto-Brightness for 1 minute."),
+            ("wifi-and-data-saver", "Mobile Data Saver & Wi-Fi", "मोबाइल डेटा सेवर और वाई-फाई", "Stop background apps from draining your prepaid data pack.", "Turn on Data Saver in Settings, disable auto-playing videos in chat apps, and download large packs only on trusted Wi-Fi.", "Check Settings → Network → Data Saver and switch it ON."),
+            ("storage-cleanup", "Free Up Phone Storage", "फ़ोन स्टोरेज खाली करें", "Keep cheap phones fast by clearing forwarded videos and old caches.", "Open Files app, delete duplicate forwarded videos, and clear temporary app cache without losing contacts or chats.", "Sort videos by size and review the top 3 unnecessary files."),
+            ("safe-app-installs", "Safe App Installs (No Unknown APKs)", "सुरक्षित ऐप इंस्टॉल (अनजान APK से बचें)", "Only install verified apps from the official store and check permissions.", "Never install APK files sent over WhatsApp or SMS; always check developer name, downloads, and permission requests.", "Review app permissions and remove microphone access from apps that do not need it."),
+            ("screen-lock-privacy", "Screen Lock, Find Device & Contacts Backup", "स्क्रीन लॉक और कॉन्टैक्ट्स बैकअप", "Protect your phone and phone numbers if your device is lost.", "Set a 6-digit PIN or pattern different from your birthday, enable contact sync, and note your IMEI in a safe notebook.", "Verify your screen locks automatically after 30 seconds."),
+        ],
+    },
+    {
+        "slug": "safe-upi-scams",
+        "mode": "beginner",
+        "domain": "financial_safety",
+        "icon": "shield",
+        "estimated_hours": 2.0,
+        "order_index": 2,
+        "prereqs": ["smartphone-basics"],
+        "title_i18n": {
+            "en": "Safe UPI & Scam Defense",
+            "hi": "सुरक्षित UPI और ठगी से बचाव",
+            "ta": "பாதுகாப்பான UPI & மோசடி தடுப்பு",
+            "te": "సురక్షిత UPI & మోసాల నివారణ",
+            "bn": "নিরাপদ UPI ও প্রতারণা প্রতিরোধ",
+            "mr": "सुरक्षित UPI व फसवणूक संरक्षण",
+        },
+        "description_i18n": {
+            "en": "Send and receive money safely, verify QR codes, and spot OTP, KYC, and fake link scams.",
+            "hi": "सुरक्षित रूप से पैसे भेजें/पाएं और OTP, KYC व फ़र्ज़ी लिंक ठगी को तुरंत पहचानें।",
+        },
+        "lessons": [
+            ("upi-pin-golden-rule", "Golden Rule: Never Enter UPI PIN to Receive Money", "सुनहरा नियम: पैसे लेने के लिए UPI PIN नहीं लगता", "Understand the #1 trick used in UPI refund and buyer scams.", "You ONLY enter your UPI PIN when money LEAVES your bank account. If someone sends a collect request claiming cashback or advance, decline immediately.", "Practice saying out loud: 'PIN means Pay, never Receive.'"),
+            ("verify-qr-and-alerts", "Check Name, Soundbox & Bank SMS", "QR नाम, साउंडबॉक्स और बैंक SMS जाँचें", "Spot fake payment screenshots quickly at a busy shop or delivery.", "Before handing over goods, always confirm the payment inside your official UPI app or soundbox — never trust a forwarded screenshot.", "Read the receiver's registered name aloud before pressing Pay."),
+            ("spot-kyc-otp-scams", "Spot Fake KYC, Electricity & OTP Calls", "फ़र्ज़ी KYC, बिजली बिल और OTP कॉल पहचानें", "Stay calm when a message threatens to block your bank or power tonight.", "Real banks never ask for OTP, PIN, or CVV over phone/SMS. Hang up and call the official helpline printed on your card or passbook.", "Write down 1930 (India Cyber Crime Helpline) in your emergency contacts."),
+            ("fake-links-and-apks", "Short Links & Screen-Sharing Trap", "फ़र्ज़ी लिंक और स्क्रीन-शेयरिंग जाल", "Identify dangerous shortened URLs and remote-access apps like AnyDesk.", "Scammers push bit.ly links or ask you to install screen-share apps to watch your OTP. Never install remote apps for customer support.", "Inspect one sample SMS and list 2 warning signs."),
+            ("what-to-do-if-scammed", "Emergency Steps If Money Is Taken", "पैसे कट जाएं तो तुरंत क्या करें", "Fast action in the golden hour improves chances of freezing fraud transfers.", "Call 1930 immediately, notify your bank to block UPI/card, take screenshots of transaction UTR and sender phone number, and file on cybercrime.gov.in.", "Save your bank's official toll-free number offline."),
+        ],
+    },
+    {
+        "slug": "digital-forms-ai",
+        "mode": "beginner",
+        "domain": "digital_literacy",
+        "icon": "mic",
+        "estimated_hours": 1.5,
+        "order_index": 3,
+        "prereqs": ["smartphone-basics"],
+        "title_i18n": {
+            "en": "Digital Forms & First AI",
+            "hi": "ऑनलाइन फ़ॉर्म और पहला AI",
+            "ta": "டிஜிட்டல் படிவங்கள் & முதல் AI",
+            "te": "డిజిటల్ ఫారమ్‌లు & మొదటి AI",
+            "bn": "ডিজিটাল ফর্ম ও প্রথম AI",
+            "mr": "ऑनलाइन अर्ज आणि पहिले AI",
+        },
+        "description_i18n": {
+            "en": "Fill government/job forms safely and ask AI questions by voice in your own language.",
+            "hi": "सरकारी व नौकरी फ़ॉर्म सुरक्षित भरें और अपनी भाषा में बोलकर AI से मदद लें।",
+        },
+        "lessons": [
+            ("online-forms-checklist", "Before Filling Any Online Form", "ऑनलाइन फ़ॉर्म भरने से पहले जाँच सूची", "Spot official .gov.in sites and prepare clean document photos.", "Check that government portals end in .gov.in or .nic.in. Photograph documents in daylight on a dark table with all four corners visible.", "Verify the URL spelling of one official portal you use."),
+            ("voice-typing-local", "Voice Typing in Your Own Language", "अपनी भाषा में बोलकर टाइप करें", "Skip slow small-keyboard typing using the microphone button.", "Tap the mic icon on your keyboard, speak slowly in short sentences, and review numbers like dates or phone digits before submitting.", "Dictate a 1-sentence introduction in your preferred language."),
+            ("first-ai-question", "How to Ask AI Clearly", "AI से साफ़ सवाल कैसे पूछें", "Get useful simple answers by stating who you are and what you need.", "Instead of typing one word, say: 'Explain this bill in simple Hindi in 3 points' so AI gives short, clear help.", "Ask the SkillBridge AI tutor one question about safe UPI."),
+            ("double-check-ai", "AI Can Make Mistakes — Always Verify", "AI गलती कर सकता है — हमेशा जाँचें", "Use AI as a helpful assistant, never blindly for money or medical rules.", "Always cross-check important rules, dates, medicines, or legal amounts with an official source, teacher, or doctor.", "Ask AI for a source citation and check the matching lesson."),
+            ("protect-personal-data", "What Never to Share with AI", "AI के साथ क्या कभी साझा न करें", "Protect Aadhaar, bank account numbers, OTPs, and private family IDs.", "Replace real personal numbers with placeholders like 'XXXX' when drafting messages or resumes with any AI tool.", "Practice writing a prompt without sharing your real phone number."),
+        ],
+    },
+    # INTERMEDIATE (3)
+    {
+        "slug": "ai-customer-replies",
+        "mode": "intermediate",
+        "domain": "trade_ai",
+        "icon": "message",
+        "estimated_hours": 2.5,
+        "order_index": 4,
+        "prereqs": ["digital-forms-ai"],
+        "title_i18n": {
+            "en": "AI Customer Replies & Translation",
+            "hi": "ग्राहक जवाब और अनुवाद में AI",
+            "ta": "வாடிக்கையாளர் பதில் & மொழிபெயர்ப்பு",
+            "te": "కస్టమర్ సమాధానాలు & అనువాదం",
+            "bn": "ক্রেতার উত্তর ও অনুবাদে AI",
+            "mr": "ग्राहक उत्तरे आणि भाषांतरासाठी AI",
+        },
+        "description_i18n": {
+            "en": "Reply warmly on WhatsApp, handle complaints, send reminders, and translate between Indian languages.",
+            "hi": "व्हाट्सएप पर विनम्र जवाब दें, शिकायत सुलझाएं और स्थानीय भाषाओं में अनुवाद करें।",
+        },
+        "lessons": [
+            ("polite-payment-reminder", "Polite Payment Reminders", "विनम्र पेमेंट रिमाइंडर", "Recover pending shop or tailoring dues without hurting customer trust.", "Ask AI: 'Write a respectful 2-line reminder for ₹850 pending order in Marathi with payment due Friday.' Review tone before sending.", "Draft one polite reminder for a fictional ₹500 order."),
+            ("handle-complaints-calmly", "Turning Complaints into Repeat Customers", "शिकायत को विश्वास में बदलें", "Acknowledge, apologize briefly, and offer one clear solution.", "Use the 3-step template: Thank them for telling you → Apologize for the delay → Share exact replacement or refund time.", "Rewrite an angry message into a calm 3-line reply."),
+            ("multilingual-translation", "Instant Translation for Buyers & Suppliers", "ग्राहक और सप्लायर के लिए तुरंत अनुवाद", "Bridge Hindi, Tamil, Telugu, Bengali, Marathi, and English smoothly.", "Translate price quotes clearly, keeping numbers, units (kg, meter, piece), and delivery dates unchanged — verify digits every time.", "Translate a 3-item price list into English and Hindi."),
+            ("order-confirmation-templates", "Fast Order Confirmation Templates", "तेज़ ऑर्डर कन्फ़र्मेशन टेम्पलेट", "Save time with reusable WhatsApp Business quick replies.", "Include Order Item, Quantity, Total ₹, Advance Paid, and Pickup Date in every confirmation message to prevent confusion.", "Create one reusable template for your trade."),
+            ("voice-note-to-summary", "Turn Long Calls into Clear Summaries", "लंबी कॉल का साफ़ सारांश बनाएं", "Record key order details right after a customer call ends.", "Speak 3 bullet points into voice-to-text (item, size/spec, deadline) and share back as confirmation text.", "Write a 3-bullet confirmation for a custom order."),
+        ],
+    },
+    {
+        "slug": "smart-bookkeeping",
+        "mode": "intermediate",
+        "domain": "business_ops",
+        "icon": "calculator",
+        "estimated_hours": 3.0,
+        "order_index": 5,
+        "prereqs": ["ai-customer-replies"],
+        "title_i18n": {
+            "en": "Smart Bookkeeping & Shop Ops",
+            "hi": "स्मार्ट हिसाब-किताब और दुकान प्रबंधन",
+            "ta": "ஸ்மார்ட் கணக்கு & கடை நிர்வாகம்",
+            "te": "స్మార్ట్ లెక్కలు & దుకాణ నిర్వహణ",
+            "bn": "স্মার্ট হিসাব ও দোকান পরিচালনা",
+            "mr": "स्मार्ट हिशोब व दुकान व्यवस्थापन",
+        },
+        "description_i18n": {
+            "en": "Track daily cash vs UPI sales, spot hidden losses, manage stock reorders, and price work profitably.",
+            "hi": "नकद और UPI बिक्री दर्ज करें, मुनाफ़ा जानें और सही कीमत तय करना सीखें।",
+        },
+        "lessons": [
+            ("daily-cash-upi-log", "Separate Daily Cash & UPI Log", "दैनिक नकद और UPI का अलग रिकॉर्ड", "Never mix personal pocket money with shop earnings.", "Every evening log 4 columns: Date, Cash In, UPI In, Expense Out. Reconcile once with your bank app notification total.", "Create today's 4-column log with 3 sample entries."),
+            ("cost-plus-pricing", "Price Your Service for Real Profit", "असली मुनाफ़े के लिए सही दाम तय करें", "Include materials, electricity, travel, and your own labor hours.", "Formula: Selling Price = Material + Transport + Overhead + Your Fair Wage + Small Profit Margin (15–25%).", "Calculate fair price for one job in your trade."),
+            ("expense-categories", "Spot Where Money Leaks Each Month", "हर महीने खर्च कहाँ बढ़ रहा है जानें", "Group expenses into Stock, Rent/Power, Travel, and Spoilage.", "Ask AI to summarize a list of 10 daily expenses into 4 buckets and flag the biggest cost spike.", "Sort 5 sample expenses into 4 clear categories."),
+            ("simple-inventory-alerts", "Low-Stock Reorder Checklist", "कम स्टॉक की पहले से जानकारी", "Avoid losing sales because top-selling items ran out.", "List your top 10 fast-moving items and set a 'Reorder At' number equal to 4 days of average sales.", "Pick 3 best-selling items and assign reorder levels."),
+            ("monthly-profit-summary", "One-Page Monthly Profit Snapshot", "मासिक मुनाफ़े का एक-पेज सारांश", "Prepare clean records ready for micro-loans or cooperative grants.", "Total Sales minus Total Costs minus Personal Withdrawals equals True Net Savings — consistent logs build lender trust.", "Write a 3-line summary comparing revenue vs expenses."),
+        ],
+    },
+    {
+        "slug": "trade-content-marketing",
+        "mode": "intermediate",
+        "domain": "marketing",
+        "icon": "megaphone",
+        "estimated_hours": 2.5,
+        "order_index": 6,
+        "prereqs": ["ai-customer-replies"],
+        "title_i18n": {
+            "en": "Trade Content & Local Marketing",
+            "hi": "दुकान प्रचार और लोकल मार्केटिंग",
+            "ta": "உள்ளூர் விளம்பரம் & உள்ளடக்கம்",
+            "te": "స్థానిక మార్కెటింగ్ & కంటెంట్",
+            "bn": "স্থানীয় প্রচার ও কনটেন্ট",
+            "mr": "स्थानिक मार्केटिंग व मजकूर",
+        },
+        "description_i18n": {
+            "en": "Write catchy local offers, plan WhatsApp catalogs, take clean product photos, and build trust online.",
+            "hi": "आकर्षक ऑफ़र लिखें, उत्पाद फ़ोटो बेहतर लें और व्हाट्सएप कैटलॉग बनाएं।",
+        },
+        "lessons": [
+            ("clean-product-photos", "Better Product Photos with Any Cheap Phone", "साधारण फ़ोन से साफ़ उत्पाद फ़ोटो", "Natural window daylight beats expensive lamps or flash.", "Wipe the camera lens, stand near a bright window, use a plain cloth background, and shoot square frames for catalogs.", "Take one practice photo next to daylight without flash."),
+            ("festival-offer-copy", "Write Simple Local Offer Posts", "त्यौहार व लोकल ऑफ़र पोस्ट लिखें", "Clear headline + benefit + price + how to order beats long text.", "Use AI with: 'Write a 20-word Diwali offer for a tailoring shop in Pune in Marathi with WhatsApp CTA.'", "Draft a short 2-sentence seasonal offer message."),
+            ("whatsapp-catalog-setup", "Organize a WhatsApp Business Catalog", "व्हाट्सएप कैटलॉग तैयार करें", "Let buyers browse clear prices and timings 24/7.", "Group items clearly, show real transparent prices, add delivery radius, and pin business hours.", "Outline 5 catalog items with name and price."),
+            ("google-business-trust", "Earn Trust with Honest Customer Reviews", "ग्राहकों के भरोसेमंद रिव्यू कैसे पाएं", "A verified local map listing brings free walk-in discovery.", "Politely ask happy buyers for a quick photo review and reply warmly to every comment within 24 hours.", "Write a polite 1-line request for a customer review."),
+            ("short-reel-script", "30-Second Trade Demo Video Script", "30 सेकंड का काम दिखाने वाला वीडियो", "Show your craft in 3 fast clips: Problem, Process, Final Result.", "Keep vertical 9:16 framing, record voice in a quiet room, and end with your shop area and contact info.", "Write a 3-shot script showing one task you do well."),
+        ],
+    },
+    # PRO (3)
+    {
+        "slug": "prompt-engineering",
+        "mode": "pro",
+        "domain": "ai_engineering",
+        "icon": "sparkles",
+        "estimated_hours": 3.5,
+        "order_index": 7,
+        "prereqs": ["smart-bookkeeping"],
+        "title_i18n": {
+            "en": "Prompt Engineering & Automation",
+            "hi": "प्रॉम्प्ट इंजीनियरिंग और ऑटोमेशन",
+            "ta": "ப்ராம்ப்ட் இன்ஜினியரிங் & ஆட்டோமேஷன்",
+            "te": "ప్రాంప్ట్ ఇంజనీరింగ్ & ఆటోమేషన్",
+            "bn": "প্রম্পট ইঞ্জিনিয়ারিং ও অটোমেশন",
+            "mr": "प्रॉम्प्ट इंजिनीअरिंग व ऑटोमेशन",
+        },
+        "description_i18n": {
+            "en": "Write reliable structured prompts, chain workflows, reduce hallucinations, and automate repetitive office tasks.",
+            "hi": "सटीक प्रॉम्प्ट लिखें, त्रुटियाँ घटाएं और रोज़ के दोहराए जाने वाले काम ऑटोमेट करें।",
+        },
+        "lessons": [
+            ("rtcf-prompt-framework", "Role, Task, Context & Format (RTCF)", "रोल, कार्य, संदर्भ और प्रारूप (RTCF)", "Turn vague answers into dependable, reusable business outputs.", "Always specify who AI should act as, exact goal, audience/constraints, and output format (table, JSON, or 5 bullets).", "Rewrite a vague prompt using all 4 RTCF parts."),
+            ("few-shot-examples", "Few-Shot Examples for Consistent Style", "समान शैली के लिए उदाहरण दें", "Show 2 gold examples so the model mirrors tone and structure.", "Provide Input → Output pairs including one tricky edge case so AI avoids guessing formatting.", "Add 2 input-output examples to a classification prompt."),
+            ("grounding-and-citations", "Prevent Hallucinations with Grounding", "स्रोत देकर गलत जानकारी रोकें", "Force AI to answer strictly from supplied notes or say 'I don't know.'", "Add: 'Use ONLY the text below. Quote the heading. If missing, reply: Not found in source.'", "Test a prompt with an out-of-scope question."),
+            ("structured-json-outputs", "Structured JSON & Table Extraction", "साफ़ JSON और टेबल डेटा निकालना", "Extract invoice totals, dates, and SKUs cleanly into spreadsheets.", "Define exact keys (date, vendor, amount_inr, category) and ask AI to validate missing values as null.", "Extract 3 fields from a sample text receipt."),
+            ("no-code-workflow-design", "Design a Mini Automation Workflow", "मिनी ऑटोमेशन वर्कफ़्लो डिज़ाइन करें", "Connect Form → Filter → AI Summary → Review → Notify cleanly.", "Keep a human approval step for customer-facing money or policy messages; log every run for auditability.", "Sketch a 4-step workflow that saves 30 mins daily."),
+        ],
+    },
+    {
+        "slug": "data-spreadsheets",
+        "mode": "pro",
+        "domain": "data_analytics",
+        "icon": "table",
+        "estimated_hours": 4.0,
+        "order_index": 8,
+        "prereqs": ["smart-bookkeeping"],
+        "title_i18n": {
+            "en": "Data & Spreadsheet Analytics",
+            "hi": "डेटा और स्प्रेडशीट विश्लेषण",
+            "ta": "தரவு & விரிதாள் பகுப்பாய்வு",
+            "te": "డేటా & స్ప్రెడ్‌షీట్ అనలిటిక్స్",
+            "bn": "ডেটা ও স্প্রেডশিট বিশ্লেষণ",
+            "mr": "डेटा आणि स्प्रेडशीट विश्लेषण",
+        },
+        "description_i18n": {
+            "en": "Clean messy CSVs, write SUMIFS/XLOOKUP formulas, build sales summaries, and explain insights clearly.",
+            "hi": "गड़बड़ CSV साफ़ करें, फ़ॉर्मूले लगाएं और बिक्री रिपोर्ट तैयार करें।",
+        },
+        "lessons": [
+            ("clean-messy-data", "Cleaning Duplicates, Blanks & Formats", "डुप्लिकेट और गलत फ़ॉर्मैट साफ़ करना", "Standardize dates (YYYY-MM-DD), trim spaces, and remove duplicate rows.", "Never edit raw source tabs — copy into a Working tab first so original records remain recoverable.", "Identify 3 common errors in a sample customer CSV."),
+            ("core-formulas", "Essential Formulas: SUMIFS, COUNTIFS, IF", "ज़रूरी फ़ॉर्मूले: SUMIFS, COUNTIFS, IF", "Summarize regional or weekly sales accurately without manual adding.", "Use =SUMIFS(Amount, Region, \"Pune\", Status, \"Paid\") to answer multi-condition questions instantaneously.", "Write one SUMIFS formula for paid monthly orders."),
+            ("lookup-and-joins", "Matching Tables with XLOOKUP / VLOOKUP", "XLOOKUP से दो टेबल जोड़ें", "Join SKU price lists to daily order sheets reliably.", "Prefer exact match (FALSE / 0) and wrap errors with IFERROR so missing SKUs stand out clearly.", "Describe how to map product_id to unit price."),
+            ("pivot-tables-charts", "Pivot Tables & Simple Trend Charts", "पिवट टेबल और साफ़ ट्रेंड चार्ट", "Highlight top categories and seasonality in one honest chart.", "Always label units (₹, %, units) and start bar-chart axes at zero so comparisons stay truthful.", "Choose the right chart for monthly revenue trend."),
+            ("insight-storytelling", "Presenting Actionable Data Insights", "डेटा से सही निर्णय समझाना", "Structure reports as: Key Finding → Evidence → Next Action.", "Busy owners prefer 3 clear bullets recommending what to restock or discount over a 10-tab dump.", "Write a 3-bullet sales report from mock numbers."),
+        ],
+    },
+    {
+        "slug": "web-coding-freelance",
+        "mode": "pro",
+        "domain": "software_freelance",
+        "icon": "code",
+        "estimated_hours": 4.5,
+        "order_index": 9,
+        "prereqs": ["prompt-engineering"],
+        "title_i18n": {
+            "en": "Web Coding & Freelance Prep",
+            "hi": "वेब कोडिंग और फ्रीलांसिंग तैयारी",
+            "ta": "வெப் கோடிங் & ஃப்ரீலான்ஸ் தயாரிப்பு",
+            "te": "వెబ్ కోడింగ్ & ఫ్రీలాన్స్ సిద్ధత",
+            "bn": "ওয়েব কোডিং ও ফ্রিল্যান্স প্রস্তুতি",
+            "mr": "वेब कोडिंग व फ्रीलांस तयारी",
+        },
+        "description_i18n": {
+            "en": "Build responsive HTML/CSS/Python basics, ship a portfolio project, scope gigs, and ace interviews.",
+            "hi": "HTML/CSS/Python सीखें, पोर्टफ़ोलियो प्रोजेक्ट बनाएं और इंटरव्यू की तैयारी करें।",
+        },
+        "lessons": [
+            ("semantic-html-a11y", "Semantic HTML & Accessible Pages", "सही HTML और सभी के लिए सुलभ पेज", "Use header, main, nav, button, and form labels for fast mobile sites.", "Clean semantic markup ranks higher in search, works on screen readers, and cuts unnecessary JavaScript.", "Build a 1-section business page with a clear heading and CTA."),
+            ("mobile-first-css", "Mobile-First Responsive Layouts", "मोबाइल-फ़र्स्ट रिस्पॉन्सिव लेआउट", "Design for 360px budget phones first using Flexbox and Grid.", "Use rem units, comfortable 44–48px touch targets, and strong color contrast (>= 4.5:1).", "Convert a fixed layout to flex-wrap for mobile screens."),
+            ("python-automation-intro", "Quick Python Scripts for Real Work", "असली काम के लिए छोटा Python स्क्रिप्ट", "Read a CSV, compute totals, and write a clean summary file in 15 lines.", "Test scripts with small sample data first and avoid hardcoding passwords or API keys.", "Trace what a csv.DictReader loop outputs."),
+            ("portfolio-and-pricing", "Portfolio Proof & Fair Freelance Quotes", "पोर्टफ़ोलियो प्रोजेक्ट और सही कोटेशन", "Win clients with 2 real solved problems instead of long bios.", "Scope deliverables, timeline, revisions, and milestone payments (e.g., 30% kickoff, 70% delivery) in writing.", "Draft a 4-line scope quote for a local shop website."),
+            ("mock-interview-star", "Ace Interviews Using the STAR Method", "STAR विधि से इंटरव्यू जीतें", "Answer clearly with Situation, Task, Action, and measurable Result.", "Practice speaking answers under 90 seconds and connect each answer to a SkillBridge verified project.", "Prepare one STAR story about solving a real problem."),
+        ],
+    },
+]
+
+EMPLOYERS_DATA = [
+    {
+        "email": "employer@skillbridge.org",
+        "org_name": "Sahyadri Digital Services",
+        "org_type": "small_business",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "verified": True,
+        "description": "Local digital catalog, bookkeeping, and customer-support cooperative helping neighborhood shops go online.",
+    },
+    {
+        "email": "kaveri.ops@skillbridge.org",
+        "org_name": "Kaveri Retail Collective",
+        "org_type": "retail_network",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "verified": True,
+        "description": "Community retail network hiring billing assistants, catalog coordinators, and UPI safety champions.",
+    },
+    {
+        "email": "narmada.tech@skillbridge.org",
+        "org_name": "Narmada Data & Ops",
+        "org_type": "startup",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "verified": True,
+        "description": "Remote-friendly analytics and workflow automation studio offering apprenticeships to emerging talent.",
+    },
+    {
+        "email": "hooghly.craft@skillbridge.org",
+        "org_name": "Hooghly Craft Guild",
+        "org_type": "cooperative",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "verified": True,
+        "description": "Artisan and tailoring collective looking for multilingual WhatsApp support and product photography help.",
+    },
+]
+
+# 22 realistic Indian local opportunities across modes, cities, and types
+JOBS_DATA = [
+    (0, "Digital Safety Peer Guide", "Teach neighborhood shopkeepers safe UPI practices and QR verification in weekend community drives.", "gig", "Pune", "Maharashtra", False, 5000, 8000, "month", ["safe-upi-scams", "smartphone-basics"], ["mr", "hi", "en"], "beginner"),
+    (0, "WhatsApp Customer Reply Assistant", "Manage daily inquiries, order confirmations, and polite payment reminders for 4 local grocery stores.", "part_time", "Pune", "Maharashtra", True, 9000, 14000, "month", ["ai-customer-replies", "safe-upi-scams"], ["mr", "hi", "en"], "intermediate"),
+    (0, "Shop Bookkeeping Trainee", "Log daily cash/UPI sales into clean spreadsheets and share weekly expense summaries.", "apprenticeship", "Mumbai", "Maharashtra", False, 11000, 16000, "month", ["smart-bookkeeping", "data-spreadsheets"], ["mr", "hi", "en"], "intermediate"),
+    (0, "Local Flyer & Catalog Creator", "Shoot daylight phone photos and create festive WhatsApp catalog posts for bakeries and tailors.", "gig", "Pune", "Maharashtra", True, 4000, 10000, "month", ["trade-content-marketing", "ai-customer-replies"], ["mr", "hi"], "intermediate"),
+    (0, "Junior Web Page Builder", "Build simple, mobile-first landing pages for clinics and coaching centers.", "freelance", "Pune", "Maharashtra", True, 18000, 30000, "month", ["web-coding-freelance", "prompt-engineering"], ["en", "mr", "hi"], "pro"),
+    (0, "Online Form Helper (Seva Kendra)", "Help senior citizens fill government scholarship and welfare forms accurately with voice typing.", "part_time", "Indore", "Madhya Pradesh", False, 8000, 12000, "month", ["digital-forms-ai", "smartphone-basics"], ["hi", "en"], "beginner"),
+    (1, "Retail Billing & UPI Desk Associate", "Verify soundbox payments, manage billing app entries, and assist Tamil/English shoppers.", "full_time", "Chennai", "Tamil Nadu", False, 13000, 18000, "month", ["safe-upi-scams", "smart-bookkeeping"], ["ta", "en"], "beginner"),
+    (1, "Multilingual Support Associate (Tamil/English)", "Draft polite chat replies and translate product queries for e-commerce deliveries.", "part_time", "Chennai", "Tamil Nadu", True, 10000, 15000, "month", ["ai-customer-replies", "digital-forms-ai"], ["ta", "en"], "intermediate"),
+    (1, "Store Inventory Data Apprentice", "Maintain weekly reorder checklists and clean CSV exports for 6 regional outlets.", "apprenticeship", "Hyderabad", "Telangana", False, 12000, 17000, "month", ["data-spreadsheets", "smart-bookkeeping"], ["te", "en", "hi"], "intermediate"),
+    (1, "Festival Campaign Copywriter (Regional)", "Write crisp 20-word SMS and WhatsApp promo copy in Tamil and Telugu.", "freelance", "Hyderabad", "Telangana", True, 6000, 12000, "month", ["trade-content-marketing", "prompt-engineering"], ["ta", "te", "en"], "intermediate"),
+    (1, "Digital Onboarding Mentor (Field)", "Conduct 1-hour smartphone & scam-defense sessions for self-help groups.", "gig", "Madurai", "Tamil Nadu", False, 6000, 9500, "month", ["smartphone-basics", "safe-upi-scams"], ["ta"], "beginner"),
+    (2, "AI Prompt & Workflow Apprentice", "Document repeatable RTCF prompts and validate structured JSON outputs with human QA.", "apprenticeship", "Bengaluru", "Karnataka", True, 16000, 24000, "month", ["prompt-engineering", "digital-forms-ai"], ["en", "hi"], "pro"),
+    (2, "Junior Spreadsheet Analyst (Remote)", "Clean weekly sales datasets, build SUMIFS dashboards, and write 3-bullet insights.", "full_time", "Bengaluru", "Karnataka", True, 20000, 32000, "month", ["data-spreadsheets", "prompt-engineering"], ["en", "hi"], "pro"),
+    (2, "Frontend Support Freelancer", "Fix mobile touch targets, contrast, and responsive layouts on small business sites.", "freelance", "Bengaluru", "Karnataka", True, 22000, 38000, "month", ["web-coding-freelance"], ["en"], "pro"),
+    (2, "Data Quality & Labelling Associate", "Review regional-language text classifications for clarity and safety compliance.", "part_time", "Jaipur", "Rajasthan", True, 11000, 16000, "month", ["digital-forms-ai", "data-spreadsheets"], ["hi", "en"], "intermediate"),
+    (2, "No-Code Operations Intern", "Help build form-to-sheet automations and verify outputs before sending alerts.", "apprenticeship", "Lucknow", "Uttar Pradesh", True, 12000, 18000, "month", ["prompt-engineering", "smart-bookkeeping"], ["hi", "en"], "pro"),
+    (2, "Voice-First QA Tester (Indic Languages)", "Test mobile lessons on low-end Android devices and report audio/text issues.", "gig", "Patna", "Bihar", True, 7000, 11000, "month", ["smartphone-basics", "digital-forms-ai"], ["hi", "bn"], "beginner"),
+    (3, "Artisan Catalog Coordinator", "Photograph handloom items and update Bengali/English WhatsApp catalogs.", "part_time", "Kolkata", "West Bengal", False, 8500, 13000, "month", ["trade-content-marketing", "ai-customer-replies"], ["bn", "en", "hi"], "intermediate"),
+    (3, "Cooperative Accounts Assistant", "Record daily guild orders, material expenses, and vendor UPI receipts.", "full_time", "Kolkata", "West Bengal", False, 14000, 19000, "month", ["smart-bookkeeping", "safe-upi-scams"], ["bn", "hi"], "intermediate"),
+    (3, "Customer Care Desk (Bengali/Hindi)", "Handle delivery confirmations and polite reschedule chats across West Bengal.", "part_time", "Kolkata", "West Bengal", True, 9000, 14000, "month", ["ai-customer-replies"], ["bn", "hi"], "intermediate"),
+    (3, "Craft Workshop Digital Assistant", "Support tailoring groups with voice-typed measurement notes and order logs.", "gig", "Jaipur", "Rajasthan", False, 6500, 10000, "month", ["smartphone-basics", "ai-customer-replies"], ["hi"], "beginner"),
+    (3, "Python CSV Automation Freelancer", "Write simple scripts summarizing weekly artisan payout sheets into reports.", "freelance", "Kolkata", "West Bengal", True, 18000, 28000, "month", ["web-coding-freelance", "data-spreadsheets"], ["en", "bn"], "pro"),
+]

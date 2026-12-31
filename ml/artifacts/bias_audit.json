@@ -1,0 +1,90 @@
+{
+  "model_version": "gbdt-reranker-v1",
+  "data_note": "Evaluated on synthetic holdout split (n=900). Re-run on anonymized production logs before live scaling.",
+  "gender": {
+    "groups": {
+      "man": {
+        "count": 424,
+        "selection_rate": 0.7594,
+        "true_positive_rate": 0.9333
+      },
+      "nonbinary_or_undisclosed": {
+        "count": 55,
+        "selection_rate": 0.6909,
+        "true_positive_rate": 0.8974
+      },
+      "woman": {
+        "count": 421,
+        "selection_rate": 0.7435,
+        "true_positive_rate": 0.943
+      }
+    },
+    "disparate_impact_ratio": 0.9098,
+    "equal_opportunity_gap": 0.0456,
+    "fairness_pass_80pct_rule": true
+  },
+  "language": {
+    "groups": {
+      "bn": {
+        "count": 140,
+        "selection_rate": 0.75,
+        "true_positive_rate": 0.9592
+      },
+      "en": {
+        "count": 189,
+        "selection_rate": 0.7937,
+        "true_positive_rate": 0.9346
+      },
+      "hi": {
+        "count": 156,
+        "selection_rate": 0.7821,
+        "true_positive_rate": 0.95
+      },
+      "mr": {
+        "count": 125,
+        "selection_rate": 0.792,
+        "true_positive_rate": 0.9792
+      },
+      "ta": {
+        "count": 141,
+        "selection_rate": 0.695,
+        "true_positive_rate": 0.9109
+      },
+      "te": {
+        "count": 149,
+        "selection_rate": 0.6644,
+        "true_positive_rate": 0.8824
+      }
+    },
+    "disparate_impact_ratio": 0.8372,
+    "equal_opportunity_gap": 0.0968,
+    "fairness_pass_80pct_rule": true
+  },
+  "region": {
+    "groups": {
+      "east": {
+        "count": 247,
+        "selection_rate": 0.7773,
+        "true_positive_rate": 0.9681
+      },
+      "north": {
+        "count": 196,
+        "selection_rate": 0.7653,
+        "true_positive_rate": 0.9536
+      },
+      "south": {
+        "count": 227,
+        "selection_rate": 0.6828,
+        "true_positive_rate": 0.8987
+      },
+      "west": {
+        "count": 230,
+        "selection_rate": 0.7652,
+        "true_positive_rate": 0.9191
+      }
+    },
+    "disparate_impact_ratio": 0.8784,
+    "equal_opportunity_gap": 0.0694,
+    "fairness_pass_80pct_rule": true
+  }
+}
