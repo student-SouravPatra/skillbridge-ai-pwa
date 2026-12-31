@@ -18,7 +18,7 @@ from app.ai.embeddings import cosine_similarity, get_embedding_provider
 MODE_RANK = {"beginner": 0, "intermediate": 1, "pro": 2}
 MODEL_PATH = Path(
     os.getenv("JOB_MATCHER_MODEL_PATH")
-    or str(Path(__file__).resolve().parents[3] / "ml" / "artifacts" / "job_matcher_gbdt.joblib")
+    or str(Path(__file__).resolve().parents[4] / "ml" / "artifacts" / "job_matcher_gbdt.joblib")
 )
 _cached_model: Any = None
 _model_version = "calibrated-linear-fallback-v1"
