@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default_locale": "en",
+  "languages": [
+    { "code": "en", "nativeName": "English", "englishName": "English", "script": "Latin", "speechLocale": "en-IN", "rtl": false, "enabled": true },
+    { "code": "hi", "nativeName": "हिन्दी", "englishName": "Hindi", "script": "Devanagari", "speechLocale": "hi-IN", "rtl": false, "enabled": true },
+    { "code": "ta", "nativeName": "தமிழ்", "englishName": "Tamil", "script": "Tamil", "speechLocale": "ta-IN", "rtl": false, "enabled": true },
+    { "code": "te", "nativeName": "తెలుగు", "englishName": "Telugu", "script": "Telugu", "speechLocale": "te-IN", "rtl": false, "enabled": true },
+    { "code": "bn", "nativeName": "বাংলা", "englishName": "Bengali", "script": "Bengali", "speechLocale": "bn-IN", "rtl": false, "enabled": true },
+    { "code": "mr", "nativeName": "मराठी", "englishName": "Marathi", "script": "Devanagari", "speechLocale": "mr-IN", "rtl": false, "enabled": true }
+  ]
+}
