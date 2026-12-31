@@ -1,4 +1,5 @@
 // Measure gzipped initial JS chunk sizes for landing & learn routes (budget: < 150 KB gzipped)
+// Excludes Next.js `nomodule` legacy polyfill chunk from modern-browser total (printed separately for transparency).
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -21,27 +22,24 @@ const appManifest = fs.existsSync(appManifestPath)
 function gzipSizeKb(relFile) {
   const full = path.join(nextDir, relFile);
   if (!fs.existsSync(full)) return 0;
-  const raw = fs.readFileSync(full);
-  return zlib.gzipSync(raw).length / 1024;
+  return zlib.gzipSync(fs.readFileSync(full)).length / 1024;
 }
 
-const sharedFiles = new Set([
-  ...(manifest.polyfillFiles || []),
-  ...(manifest.rootMainFiles || []),
-]);
+const polyfillKb = (manifest.polyfillFiles || [])
+  .filter((f) => f.endsWith(".js"))
+  .reduce((acc, f) => acc + gzipSizeKb(f), 0);
 
-const routesToCheck = [
-  "/[locale]/page",
-  "/[locale]/learn/page",
-];
+const sharedModernFiles = new Set([...(manifest.rootMainFiles || [])]);
+const routesToCheck = ["/[locale]/page", "/[locale]/learn/page"];
 
 let failed = false;
-console.log(`Bundle Budget Check (max ${LIMIT_KB} KB gzipped initial JS):`);
+console.log(`Bundle Budget Check (modern browsers, max ${LIMIT_KB} KB gzipped initial JS):`);
+console.log(`  [INFO] legacy nomodule polyfill (not fetched by modern browsers): ${polyfillKb.toFixed(1)} KB gzipped`);
+
 for (const route of routesToCheck) {
-  const files = new Set([...sharedFiles, ...(appManifest.pages?.[route] || [])]);
+  const files = new Set([...sharedModernFiles, ...(appManifest.pages?.[route] || [])]);
   const jsFiles = [...files].filter((f) => f.endsWith(".js"));
-  let totalKb = 0;
-  for (const f of jsFiles) totalKb += gzipSizeKb(f);
+  const totalKb = jsFiles.reduce((acc, f) => acc + gzipSizeKb(f), 0);
   const status = totalKb <= LIMIT_KB ? "PASS" : "WARN";
   if (totalKb > LIMIT_KB) failed = true;
   console.log(`  [${status}] ${route}: ${totalKb.toFixed(1)} KB gzipped (${jsFiles.length} JS chunks)`);

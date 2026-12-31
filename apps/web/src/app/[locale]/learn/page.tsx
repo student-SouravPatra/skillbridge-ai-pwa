@@ -17,12 +17,6 @@ import {
   Wrench,
 } from "lucide-react";
 import { apiFetch, getAccessToken } from "@/lib/api";
-import {
-  flushSyncOutbox,
-  getOfflineDB,
-  getOutboxCount,
-  savePackOffline,
-} from "@/lib/db";
 import { usePreferences } from "@/lib/preferences";
 import { cn, formatBytes, getLocalizedText } from "@/lib/utils";
 
@@ -79,6 +73,7 @@ function LearnHubInner() {
   const [loading, setLoading] = useState(true);
 
   const loadOfflineState = useCallback(async () => {
+    const { getOfflineDB, getOutboxCount } = await import("@/lib/db");
     const db = getOfflineDB();
     if (db) {
       const saved = await db.lessonPacks.toArray();
@@ -113,7 +108,8 @@ function LearnHubInner() {
         }
       }
     } catch {
-      // Offline fallback: read from IndexedDB
+      // Offline fallback: read from IndexedDB (lazy-loaded)
+      const { getOfflineDB } = await import("@/lib/db");
       const db = getOfflineDB();
       if (db) {
         const localPacks = await db.lessonPacks.toArray();
@@ -145,6 +141,7 @@ function LearnHubInner() {
   async function handleDownloadPack(slug: string) {
     setDownloadingSlug(slug);
     try {
+      const { savePackOffline } = await import("@/lib/db");
       await savePackOffline(slug);
       setSavedPacks((prev) => new Set(prev).add(slug));
       setSyncMsg("Pack saved offline with quizzes for zero-data study.");
@@ -161,6 +158,7 @@ function LearnHubInner() {
       return;
     }
     try {
+      const { flushSyncOutbox } = await import("@/lib/db");
       const res = await flushSyncOutbox();
       setOutboxCount(res.pending_after);
       setSyncMsg(`Synced ${res.applied_attempts} attempts & ${res.lessons_added} lessons.`);
