@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "SkillBridge AI",
+    "tagline": "Voice-first AI skills for real local work",
+    "freeCore": "Free forever core • No ads • Offline-ready"
+  },
+  "nav": {
+    "home": "Home",
+    "learn": "Learn",
+    "tutor": "Tutor",
+    "jobs": "Jobs",
+    "passport": "Passport",
+    "career": "Career",
+    "community": "Community",
+    "employer": "Employers",
+    "ngo": "NGOs",
+    "admin": "Admin",
+    "settings": "Settings",
+    "signIn": "Sign in",
+    "start": "Start free",
+    "install": "Install app",
+    "lowData": "Low data",
+    "online": "Online",
+    "offline": "Offline",
+    "menu": "Menu"
+  },
+  "hero": {
+    "badge": "Made for weak networks & local languages",
+    "title": "Learn future-proof skills by voice. Prove them. Find local work.",
+    "subtitle": "A free, offline-first AI mentor in 6 Indian languages — from safe UPI and digital basics to AI for your trade, coding, and verified micro-credentials.",
+    "ctaPrimary": "Start learning free",
+    "ctaSecondary": "Try AI voice tutor",
+    "installPrompt": "Install on your phone (tiny app shell)",
+    "trustLine": "Zero paid keys needed • Voice recordings not saved unless you opt in • DPDP Act aware"
+  },
+  "modes": {
+    "heading": "Three modes that grow with you",
+    "subheading": "Start where you are comfortable. Switch anytime manually or follow gentle AI suggestions.",
+    "beginner": {
+      "label": "Beginner",
+      "title": "Voice-guided digital literacy",
+      "desc": "Smartphone basics, safe UPI payments, spotting scams, filling forms, internet safety, and your first AI prompts. One clear action per screen with big buttons and audio.",
+      "cta": "Explore Beginner",
+      "sampleAction": "Tap & listen: Spot a fake UPI SMS"
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "title": "AI for your own trade & job",
+      "desc": "Task-based lessons for shopkeepers, tailors, farmers, drivers, and service teams: customer replies, simple bookkeeping, translation, flyers, and WhatsApp catalogs.",
+      "cta": "Explore Intermediate",
+      "sampleAction": "Scenario: Draft a polite payment reminder"
+    },
+    "pro": {
+      "label": "Pro",
+      "title": "Coding, data, automation & freelancing",
+      "desc": "Prompt engineering, spreadsheet analytics, web coding, workflow automation, portfolio building, remote-work prep, and mock interviews.",
+      "cta": "Explore Pro",
+      "sampleAction": "Project: Build a sales tracker sheet"
+    }
+  },
+  "offlineDemo": {
+    "title": "Works even when the signal drops",
+    "subtitle": "Download compact lesson packs with clear sizes shown. Practice offline and sync progress safely when back online.",
+    "packLabel": "Safe UPI & Scam Defense (5 lessons)",
+    "packSize": "1.2 MB incl. Opus audio",
+    "simulateOffline": "Simulate offline",
+    "goOnline": "Back online",
+    "statusReady": "Saved on device — open anytime with zero data",
+    "statusOnline": "Connected — background sync ready",
+    "statusOffline": "Offline mode active — lessons & quiz outbox still work",
+    "testSave": "Save demo pack locally",
+    "saved": "Saved in IndexedDB"
+  },
+  "impact": {
+    "heading": "Built for real-world reach (pilot targets)",
+    "learners": "Target learners",
+    "languages": "Launch languages",
+    "bundle": "Initial page JS",
+    "free": "Core learning cost"
+  },
+  "faq": {
+    "heading": "Common questions",
+    "q1": "Is SkillBridge AI really free?",
+    "a1": "Yes. Lessons, voice tutoring, offline packs, Skill Passports, and job applications are free forever with no ads. Optional NGO or employer features never lock learners out.",
+    "q2": "Does it work on cheap Android phones and 3G?",
+    "a2": "Yes. Turn on Low-data mode to hide images and keep only text + compressed Opus audio. Pages load under 150 KB gzipped and save lessons for offline study.",
+    "q3": "Do you store my voice recordings?",
+    "a3": "No. Voice is processed ephemerally by default and discarded immediately. Storage happens only if you explicitly turn on the voice-history opt-in in Settings.",
+    "q4": "How are Skill Passport certificates verified?",
+    "a4": "Each micro-credential stores a SHA-256 hash and cryptographic signature linked to a QR code. Anyone can verify it at /verify/[code] and report or appeal any issue."
+  },
+  "footer": {
+    "privacy": "Privacy (DPDP)",
+    "security": "Security",
+    "rights": "SkillBridge AI — Free-core public-benefit learning & local opportunity platform."
+  },
+  "offlinePage": {
+    "title": "You are offline right now",
+    "desc": "No worries! Any downloaded lesson packs stay available on this device, and your quiz progress will sync automatically when you reconnect.",
+    "cta": "Open downloaded lessons"
+  }
+}

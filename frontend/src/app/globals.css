@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: var(--sb-bg);
+  --color-surface: var(--sb-surface);
+  --color-surface-alt: var(--sb-surface-alt);
+  --color-fg: var(--sb-fg);
+  --color-muted: var(--sb-muted);
+  --color-border: var(--sb-border);
+  --color-primary: var(--sb-primary);
+  --color-primary-fg: var(--sb-primary-fg);
+  --color-accent: var(--sb-accent);
+  --color-accent-fg: var(--sb-accent-fg);
+  --color-success: var(--sb-success);
+  --color-warning: var(--sb-warning);
+  --color-danger: var(--sb-danger);
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Bengali", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+}
+
+:root {
+  --sb-bg: #FAF8F4;
+  --sb-surface: #FFFFFF;
+  --sb-surface-alt: #F2EFE8;
+  --sb-fg: #171A1C;
+  --sb-muted: #505762;
+  --sb-border: #DFD8C8;
+  --sb-primary: #0F6A63;
+  --sb-primary-fg: #FFFFFF;
+  --sb-accent: #C85A17;
+  --sb-accent-fg: #FFFFFF;
+  --sb-success: #166B45;
+  --sb-warning: #9A4A06;
+  --sb-danger: #B42318;
+  --sb-font-scale: 1;
+}
+
+.dark {
+  --sb-bg: #0F1515;
+  --sb-surface: #172020;
+  --sb-surface-alt: #1F2B2B;
+  --sb-fg: #F3F1EB;
+  --sb-muted: #B0BCBC;
+  --sb-border: #2C3B3B;
+  --sb-primary: #45BFB2;
+  --sb-primary-fg: #08201D;
+  --sb-accent: #F08A4B;
+  --sb-accent-fg: #1C0D03;
+  --sb-success: #4ADE80;
+  --sb-warning: #FBBF24;
+  --sb-danger: #F87171;
+}
+
+.high-contrast {
+  --sb-bg: #FFFFFF;
+  --sb-surface: #FFFFFF;
+  --sb-surface-alt: #EFEFEF;
+  --sb-fg: #000000;
+  --sb-muted: #1F1F1F;
+  --sb-border: #000000;
+  --sb-primary: #004A44;
+  --sb-primary-fg: #FFFFFF;
+  --sb-accent: #8F3200;
+  --sb-accent-fg: #FFFFFF;
+}
+
+.dark.high-contrast {
+  --sb-bg: #000000;
+  --sb-surface: #000000;
+  --sb-surface-alt: #141414;
+  --sb-fg: #FFFFFF;
+  --sb-muted: #EAEAEA;
+  --sb-border: #FFFFFF;
+  --sb-primary: #5CEAD9;
+  --sb-primary-fg: #000000;
+  --sb-accent: #FFB178;
+  --sb-accent-fg: #000000;
+}
+
+html {
+  font-size: calc(16px * var(--sb-font-scale));
+  background-color: var(--sb-bg);
+  color: var(--sb-fg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--sb-bg);
+  color: var(--sb-fg);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.dyslexia-font {
+  font-family: Verdana, "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  word-spacing: 0.14em;
+  line-height: 1.75;
+}
+
+.low-data img,
+.low-data video {
+  display: none !important;
+}
+
+/* Crisp WCAG 2.2 AA focus indicators */
+:focus-visible {
+  outline: 3px solid var(--sb-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--sb-primary);
+  color: var(--sb-primary-fg);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}

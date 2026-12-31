@@ -1,0 +1,38 @@
+{
+  "name": "SkillBridge AI — Voice-First Skills & Local Work",
+  "short_name": "SkillBridge AI",
+  "description": "Free, offline-first, voice-first AI mentor in Indian languages teaching AI-era skills and connecting you to local work.",
+  "start_url": "/en",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F6A63",
+  "lang": "en",
+  "categories": ["education", "productivity", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Learn", "url": "/en/learn", "description": "Continue offline-ready lessons" },
+    { "name": "AI Tutor", "url": "/en/tutor", "description": "Speak or type to your mentor" },
+    { "name": "Local Jobs", "url": "/en/jobs", "description": "Browse nearby gigs & work" }
+  ]
+}
